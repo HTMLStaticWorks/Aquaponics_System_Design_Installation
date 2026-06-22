@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Aquaponics</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+
+    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body class="auth-body">
+
+    <div class="auth-overlay"></div>
+    
+    <div class="auth-toggles">
+        <button class="theme-toggle-btn" aria-label="Toggle Theme"><i class="bi bi-moon-fill"></i></button>
+        <button class="rtl-toggle-btn" aria-label="Toggle RTL" style="font-size: 0.8rem; font-weight: 600;">RTL</button>
+    </div>
+
+    <div class="auth-card reveal reveal-zoom">
+        <div class="text-center mb-4">
+            <a href="index.html" class="auth-logo d-flex align-items-center justify-content-center text-decoration-none mb-2">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                    <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                    <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                </svg>
+                <span class="fs-2 fw-bold ms-2 text-white">Aquaponics</span>
+            </a>
+            <p class="text-white-50 mt-1">Sign in to your client portal</p>
+        </div>
+
+        <form action="#" method="POST">
+            <div class="mb-3">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-control" placeholder="client@company.com" required>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+                <div class="position-relative">
+                    <input type="password" class="form-control" id="passwordInput" placeholder="••••••••" required>
+                    <button type="button" class="btn-toggle-password" id="togglePasswordBtn">
+                        <i class="bi bi-eye"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-4 d-flex justify-content-between align-items-center gap-2">
+                <div class="form-check mb-0">
+                    <input type="checkbox" class="form-check-input bg-transparent border-secondary" id="rememberMe">
+                    <label class="form-check-label text-white-50 small" for="rememberMe" style="white-space: nowrap;">Remember me</label>
+                </div>
+                <a href="#" class="text-secondary-brand text-decoration-none small" style="white-space: nowrap;">Forgot Password?</a>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 fw-bold mb-4">Sign In</button>
+
+            <div class="position-relative mb-4">
+                <hr class="border-secondary opacity-25">
+                <span class="position-absolute top-50 start-50 translate-middle px-2 small text-white-50" style="background: transparent;">Or continue with</span>
+            </div>
+
+            <div class="d-flex gap-2 mb-4">
+                <button type="button" class="btn social-btn flex-fill d-flex align-items-center justify-content-center fs-5">
+                    <i class="bi bi-google"></i>
+                </button>
+                <button type="button" class="btn social-btn flex-fill d-flex align-items-center justify-content-center fs-5">
+                    <i class="bi bi-facebook"></i>
+                </button>
+                <button type="button" class="btn social-btn flex-fill d-flex align-items-center justify-content-center fs-5">
+                    <i class="bi bi-apple"></i>
+                </button>
+            </div>
+
+            <p class="text-center mb-0 small text-white-50">
+                Don't have an account? <a href="signup.html" class="text-secondary-brand text-decoration-none fw-bold">Sign up</a>
+            </p>
+        </form>
+    </div>
+
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Password Visibility Toggle
+        document.getElementById('togglePasswordBtn').addEventListener('click', function() {
+            const pwdInput = document.getElementById('passwordInput');
+            const icon = this.querySelector('i');
+            
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.classList.replace('bi-eye', 'bi-eye-slash');
+            } else {
+                pwdInput.type = 'password';
+                icon.classList.replace('bi-eye-slash', 'bi-eye');
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+

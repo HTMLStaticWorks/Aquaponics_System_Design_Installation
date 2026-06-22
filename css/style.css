@@ -1,0 +1,1047 @@
+:root {
+  /* Brand Colors */
+  --primary-color: #115e59; /* Deep Teal */
+  --secondary-color: #10b981; /* Vibrant Leaf Green */
+  --secondary-hover: #059669;
+  
+  /* Backgrounds & Surfaces */
+  --bg-color: #ffffff;
+  --surface-color: #f8f9fa;
+  --text-color: #333333;
+  --text-muted: #6c757d;
+  --border-color: #e9ecef;
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.05);
+  
+  /* Typography */
+  --font-family: 'Inter', sans-serif;
+  --transition-speed: 0.3s;
+}
+
+[data-theme="dark"] {
+  --bg-color: #121212;
+  --surface-color: #1e1e1e;
+  --text-color: #f1f1f1;
+  --text-muted: #aaaaaa;
+  --border-color: #333333;
+  
+  /* Map Bootstrap text utilities to dark theme colors */
+  --bs-body-color: #f1f1f1;
+  --bs-body-color-rgb: 241, 241, 241;
+  --bs-secondary-color: #aaaaaa;
+
+  --glass-bg: rgba(18, 18, 18, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .text-body,
+[data-theme="dark"] .text-dark {
+  color: var(--bs-body-color) !important;
+}
+
+[data-theme="dark"] .form-select {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23f1f1f1' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e") !important;
+}
+
+/* Fix hamburger menu in dark mode */
+[data-theme="dark"] .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: 400;
+  transition: background-color var(--transition-speed), color var(--transition-speed);
+  overflow-x: hidden;
+  width: 100%;
+}
+
+/* Typography Rules (STRICT) */
+h1, .h1 { font-size: clamp(4.5rem, 5.5vw, 6rem) !important; font-weight: 580 !important; line-height: 1.1; }
+h2, .h2 { font-size: clamp(3rem, 4vw, 4.5rem) !important; font-weight: 540 !important; line-height: 1.2; }
+h3, .h3 { font-size: clamp(2rem, 2.5vw, 3rem) !important; font-weight: 520 !important; line-height: 1.3; }
+h4, .h4, h5, .h5, h6, .h6 { font-size: clamp(1.5rem, 1.8vw, 2rem) !important; font-weight: 500 !important; line-height: 1.4; }
+
+p, li, body { font-size: clamp(0.9rem, 1.1vw, 1.2rem) !important; font-weight: 420 !important; }
+.lead, .subheading, .text-muted { font-size: clamp(1.1rem, 1.3vw, 1.5rem) !important; font-weight: 480 !important; }
+.btn { font-size: clamp(0.9rem, 1vw, 1.2rem) !important; font-weight: 510 !important; }
+.nav-link, .nav-item { font-size: clamp(0.9rem, 1vw, 1.2rem) !important; font-weight: 480 !important; }
+.small, small, .caption, .breadcrumb-item { font-size: clamp(0.75rem, 0.9vw, 1rem) !important; font-weight: 400 !important; }
+
+b, strong, .fw-bold, .fw-bolder, .fw-semibold { font-weight: 500 !important; }
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color var(--transition-speed);
+}
+a:hover {
+  color: var(--secondary-color);
+}
+
+[data-theme="dark"] a:not(.btn) {
+  color: #fff;
+}
+[data-theme="dark"] a:not(.btn):hover {
+  color: var(--secondary-color);
+}
+
+/* Header & Navbar */
+.navbar {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: all 0.3s ease;
+  padding: 1rem 0;
+}
+.navbar.sticky {
+  padding: 0.5rem 0;
+  box-shadow: var(--glass-shadow);
+}
+.navbar-brand svg {
+  height: 40px;
+  fill: var(--text-color);
+}
+.navbar-brand span {
+  font-weight: 600;
+  color: var(--text-color);
+  margin-left: 10px;
+}
+.nav-link {
+  color: var(--text-color) !important;
+  font-weight: 500;
+  position: relative;
+  padding: 0.5rem 1rem !important;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 50%;
+  background-color: var(--secondary-color);
+  transition: all 0.3s ease;
+  transform: translateX(-50%);
+}
+.nav-link:hover::after, .nav-link.active::after {
+  width: 80%;
+}
+.btn-primary {
+  background-color: var(--secondary-color);
+  border-color: var(--secondary-color);
+  color: #fff !important;
+  font-weight: 500;
+  padding: 0.6rem 1.5rem;
+  border-radius: 4px;
+}
+.btn-primary:hover {
+  background-color: var(--secondary-hover);
+  border-color: var(--secondary-hover);
+}
+.btn-outline {
+  border: 1px solid var(--text-color);
+  color: var(--text-color);
+  padding: 0.6rem 1.5rem;
+  border-radius: 4px;
+  background: transparent;
+  transition: all 0.3s ease;
+}
+.btn-outline:hover {
+  background: var(--text-color);
+  color: var(--bg-color);
+}
+
+/* Utilities */
+.text-primary-brand { color: var(--primary-color); }
+.text-secondary-brand { color: var(--secondary-color); }
+.bg-primary-brand { background-color: var(--primary-color); color: #fff;}
+.bg-secondary-brand { background-color: var(--secondary-color); color: #fff;}
+
+[data-theme="dark"] .text-primary-brand:not(.bg-secondary-brand):not(.btn-light) {
+    color: var(--bs-body-color) !important;
+}
+
+/* Footer */
+footer {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border-color);
+}
+footer h5 {
+  color: var(--text-color);
+  font-size: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+footer p, footer small {
+  color: var(--text-color);
+  opacity: 0.8;
+}
+footer a {
+  color: var(--text-color);
+  opacity: 0.8;
+  text-decoration: none;
+}
+footer a:hover {
+  color: var(--secondary-color);
+  opacity: 1;
+  padding-left: 5px;
+}
+/* Dynamically override legacy hardcoded dark-mode classes */
+footer .text-white, footer .text-white-50 {
+  color: var(--text-color) !important;
+}
+
+footer .d-flex.gap-3.mt-4 a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: var(--surface-color);
+    border: 1px solid var(--border-color);
+    color: var(--text-color) !important;
+    transition: all 0.3s ease;
+    opacity: 1;
+    padding-left: 0;
+}
+footer .d-flex.gap-3.mt-4 a:hover {
+    background: var(--secondary-color);
+    color: var(--primary-color) !important;
+    transform: translateY(-5px);
+    border-color: var(--secondary-color);
+    box-shadow: 0 5px 15px rgba(240, 200, 8, 0.3);
+    padding-left: 0;
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--border-color);
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+}
+
+/* Reveal Animations */
+.reveal {
+  opacity: 0;
+  visibility: hidden;
+}
+.reveal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Reveal: Fade Up */
+.reveal-fade-up {
+  transform: translateY(50px);
+  transition: all 0.8s ease-out;
+}
+.reveal-fade-up.active {
+  transform: translateY(0);
+}
+
+/* Reveal: Fade Left */
+.reveal-fade-left {
+  transform: translateX(-50px);
+  transition: all 0.8s ease-out;
+}
+.reveal-fade-left.active {
+  transform: translateX(0);
+}
+
+/* Reveal: Fade Right */
+.reveal-fade-right {
+  transform: translateX(50px);
+  transition: all 0.8s ease-out;
+}
+.reveal-fade-right.active {
+  transform: translateX(0);
+}
+
+/* Reveal: Zoom */
+.reveal-zoom {
+  transform: scale(0.8);
+  transition: all 0.8s ease-out;
+}
+.reveal-zoom.active {
+  transform: scale(1);
+}
+
+/* Reveal: Slide Up (for images/cards) */
+.reveal-slide-up {
+  transform: translateY(100px);
+  transition: all 1s cubic-bezier(0.77, 0, 0.175, 1);
+}
+.reveal-slide-up.active {
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* General Components */
+.glass-card {
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glass-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--glass-shadow);
+}
+.dark-overlay {
+  position: absolute;
+  top:0; left:0; width:100%; height:100%;
+  background: rgba(0,0,0,0.5);
+}
+.img-fit {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Helpers */
+.section-padding {
+  padding: 6rem 0;
+}
+.theme-toggle-btn, .rtl-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--text-color);
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.5rem;
+}
+
+[dir="rtl"] {
+  text-align: right;
+}
+[dir="rtl"] .navbar-brand span {
+  margin-left: 0;
+  margin-right: 10px;
+}
+[dir="rtl"] .ms-auto {
+  margin-left: 0 !important;
+  margin-right: auto !important;
+}
+[dir="rtl"] .me-3 {
+  margin-right: 0 !important;
+  margin-left: 1rem !important;
+}
+
+/* ==========================================
+   Antigravity Custom Website Improvements
+   ========================================== */
+
+/* 1. Center alignment for sections, cards, and starting list alignment in center block */
+section, 
+.section-padding,
+.glass-card, 
+.testimonial-card, 
+.pricing-card, 
+.horizontal-card-body, 
+.contact-info-card, 
+.system-select-card {
+  text-align: center !important;
+}
+
+/* Ensure child headings, subheadings, paragraphs are also centered */
+section h1, section h2, section h3, section h4, section h5, section h6,
+section .subheading, section .lead, section p,
+.glass-card h1, .glass-card h2, .glass-card h3, .glass-card h4, .glass-card h5, .glass-card h6,
+.glass-card p, .glass-card .lead, .glass-card .subheading,
+.pricing-card h2, .pricing-card h3, .pricing-card h4, .pricing-card p,
+.testimonial-card p, .testimonial-card h5,
+.team-card h4, .team-card p,
+.contact-info-card h4, .contact-info-card p,
+.system-select-card h4, .system-select-card p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* Center lists as a block, but start bullet points/text vertically in a straight line */
+section ul, section ol, section .timeline,
+.glass-card ul, .glass-card ol,
+.pricing-card ul, .pricing-card ol,
+.testimonial-card ul, .testimonial-card ol,
+.horizontal-card-body ul, .horizontal-card-body ol,
+.system-select-card ul, .system-select-card ol {
+  display: inline-block !important;
+  text-align: left !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
+/* RTL handling for list points alignment */
+[dir="rtl"] section ul, [dir="rtl"] section ol, [dir="rtl"] section .timeline,
+[dir="rtl"] .glass-card ul, [dir="rtl"] .glass-card ol,
+[dir="rtl"] .pricing-card ul, [dir="rtl"] .pricing-card ol,
+[dir="rtl"] .testimonial-card ul, [dir="rtl"] .testimonial-card ol,
+[dir="rtl"] .horizontal-card-body ul, [dir="rtl"] .horizontal-card-body ol,
+[dir="rtl"] .system-select-card ul, [dir="rtl"] .system-select-card ol {
+  text-align: right !important;
+}
+
+/* Points list container for inline points (e.g. index.html yield section) */
+.points-list-container {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  margin-top: 1.5rem;
+}
+[dir="rtl"] .points-list-container {
+  align-items: flex-end !important;
+  text-align: right !important;
+}
+
+/* 2. Scale down typography for 360px and smaller screens */
+@media (max-width: 360px) {
+  html {
+    font-size: 14px !important;
+  }
+  h1, .h1 { font-size: 2.2rem !important; }
+  h2, .h2 { font-size: 1.8rem !important; }
+  h3, .h3 { font-size: 1.5rem !important; }
+  h4, .h4, h5, .h5, h6, .h6 { font-size: 1.2rem !important; }
+  p, li, body { font-size: 0.9rem !important; }
+  .lead, .subheading, .text-muted { font-size: 1rem !important; }
+  .btn { font-size: 0.85rem !important; }
+  .nav-link, .nav-item { font-size: 0.85rem !important; }
+  
+  /* Sizing down section paddings for tiny screens */
+  .section-padding {
+    padding: 3rem 0 !important;
+  }
+}
+
+/* 3. Sizing multiple buttons inside any section container equally */
+.btn {
+  white-space: nowrap !important;
+}
+section .d-flex:has(.btn + .btn) .btn,
+section .d-flex:has(.btn ~ .btn) .btn,
+section div:has(.btn + .btn) .btn,
+section div:has(.btn ~ .btn) .btn,
+.section-padding .d-flex:has(.btn + .btn) .btn,
+.section-padding .d-flex:has(.btn ~ .btn) .btn,
+.section-padding div:has(.btn + .btn) .btn,
+.section-padding div:has(.btn ~ .btn) .btn,
+.hero-2 .d-flex:has(.btn + .btn) .btn,
+.hero-2 .d-flex:has(.btn ~ .btn) .btn,
+.hero-2 div:has(.btn + .btn) .btn,
+.hero-2 div:has(.btn ~ .btn) .btn,
+.cta-section .d-flex:has(.btn + .btn) .btn,
+.cta-section .d-flex:has(.btn ~ .btn) .btn,
+.cta-section div:has(.btn + .btn) .btn,
+.cta-section div:has(.btn ~ .btn) .btn {
+  min-width: 220px !important;
+  height: 52px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+}
+/* Stack buttons on mobile but keep them equal width */
+@media (max-width: 576px) {
+  section .d-flex:has(.btn + .btn),
+  section .d-flex:has(.btn ~ .btn),
+  .section-padding .d-flex:has(.btn + .btn),
+  .section-padding .d-flex:has(.btn ~ .btn),
+  .hero-2 .d-flex:has(.btn + .btn),
+  .hero-2 .d-flex:has(.btn ~ .btn),
+  .cta-section .d-flex:has(.btn + .btn),
+  .cta-section .d-flex:has(.btn ~ .btn) {
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+  }
+  section .d-flex:has(.btn + .btn) .btn,
+  section .d-flex:has(.btn ~ .btn) .btn,
+  .section-padding .d-flex:has(.btn + .btn) .btn,
+  .section-padding .d-flex:has(.btn ~ .btn) .btn,
+  .hero-2 .d-flex:has(.btn + .btn) .btn,
+  .hero-2 .d-flex:has(.btn ~ .btn) .btn,
+  .cta-section .d-flex:has(.btn + .btn) .btn,
+  .cta-section .d-flex:has(.btn ~ .btn) .btn {
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+}
+
+/* 4. Footer heading sizing & grid layout (2*2 grid at 768px - 991px) */
+footer h5 {
+  font-size: 1.15rem !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+@media (min-width: 768px) and (max-width: 991px) {
+  footer .row.g-4 > div {
+    width: 50% !important;
+    flex: 0 0 50% !important;
+    margin-bottom: 2rem !important;
+  }
+}
+
+/* 5. Header icons styling and border (height equal to Login button) */
+.navbar .d-flex.align-items-center.gap-3 .theme-toggle-btn,
+.navbar .d-flex.align-items-center.gap-3 .rtl-toggle-btn {
+  border: 1px solid var(--border-color) !important;
+  border-radius: 20px !important;
+  height: 36px !important;
+  width: 36px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  background: var(--surface-color) !important;
+  color: var(--text-color) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+}
+/* Dark theme adjustments for header borders */
+[data-theme="dark"] .navbar .d-flex.align-items-center.gap-3 .theme-toggle-btn,
+[data-theme="dark"] .navbar .d-flex.align-items-center.gap-3 .rtl-toggle-btn {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  color: var(--text-color) !important;
+}
+
+.navbar .d-flex.align-items-center.gap-3 .theme-toggle-btn:hover,
+.navbar .d-flex.align-items-center.gap-3 .rtl-toggle-btn:hover {
+  background: var(--secondary-color) !important;
+  color: #fff !important;
+  border-color: var(--secondary-color) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.3) !important;
+}
+.navbar .d-flex.align-items-center.gap-3 .rtl-toggle-btn {
+  font-size: 0.75rem !important;
+  font-weight: 600 !important;
+}
+/* Ensure Login btn-outline height is exactly 36px */
+.navbar .d-flex.align-items-center.gap-3 a.btn-outline {
+  height: 36px !important;
+  min-width: 80px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 1.25rem !important;
+  border: 1px solid var(--primary-color) !important;
+  border-radius: 20px !important;
+  background: var(--primary-color) !important;
+  color: #fff !important;
+  font-size: 0.85rem !important;
+  font-weight: 600 !important;
+  margin: 0 !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  box-shadow: 0 2px 6px rgba(17, 94, 89, 0.2) !important;
+}
+[data-theme="dark"] .navbar .d-flex.align-items-center.gap-3 a.btn-outline {
+  border-color: var(--secondary-color) !important;
+  background: var(--secondary-color) !important;
+  color: #121212 !important;
+}
+.navbar .d-flex.align-items-center.gap-3 a.btn-outline:hover {
+  background: var(--secondary-color) !important;
+  color: #fff !important;
+  border-color: var(--secondary-color) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.3) !important;
+}
+[data-theme="dark"] .navbar .d-flex.align-items-center.gap-3 a.btn-outline:hover {
+  background: var(--primary-color) !important;
+  border-color: var(--primary-color) !important;
+  color: #fff !important;
+  box-shadow: 0 5px 12px rgba(17, 94, 89, 0.4) !important;
+}
+
+/* 6. Mobile offcanvas menu design polish & button height matching */
+.offcanvas {
+  border-left: 1px solid var(--border-color) !important;
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1) !important;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+.offcanvas-header {
+  border-bottom: 1px solid var(--border-color) !important;
+  padding: 1.5rem !important;
+}
+.offcanvas-title {
+  font-size: 1.25rem !important;
+  letter-spacing: 0.5px;
+}
+.offcanvas-body {
+  padding: 1.5rem !important;
+}
+.offcanvas-body ul.navbar-nav {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  align-items: center !important;
+}
+.offcanvas-body ul.navbar-nav > li {
+  order: 1;
+  width: 100% !important;
+  text-align: center !important;
+}
+/* RTL and Theme toggle container comes before Login button */
+.offcanvas-body ul.navbar-nav > li:has(.theme-toggle-btn),
+.offcanvas-body ul.navbar-nav > li:has(.rtl-toggle-btn) {
+  order: 2 !important;
+  margin-top: 1.5rem !important;
+  display: flex !important;
+  justify-content: center !important;
+  gap: 15px !important;
+}
+/* Login button container is ordered last */
+.offcanvas-body ul.navbar-nav > li:has(.btn-primary) {
+  order: 3 !important;
+  margin-top: 1rem !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.offcanvas-body .nav-link {
+  font-size: 1.1rem !important;
+  padding: 0.75rem 1.2rem !important;
+  border-radius: 8px !important;
+  transition: all 0.25s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+}
+/* Disable hover line in mobile drawer */
+.offcanvas-body .nav-link::after {
+  display: none !important;
+}
+.offcanvas-body .nav-link:hover {
+  background: var(--surface-color) !important;
+  color: var(--secondary-color) !important;
+}
+
+/* Make theme/RTL toggle buttons in drawer compact rather than stretching */
+.offcanvas-body .theme-toggle-btn,
+.offcanvas-body .rtl-toggle-btn {
+  width: 100px !important;
+  min-width: 100px !important;
+  max-width: 100px !important;
+  padding: 0 0.5rem !important;
+  font-size: 0.9rem !important;
+  height: 40px !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 20px !important;
+  background: var(--surface-color) !important;
+  color: var(--text-color) !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+[data-theme="dark"] .offcanvas-body .theme-toggle-btn,
+[data-theme="dark"] .offcanvas-body .rtl-toggle-btn {
+  border-color: rgba(255, 255, 255, 0.1) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+.offcanvas-body .theme-toggle-btn:hover,
+.offcanvas-body .rtl-toggle-btn:hover {
+  background: var(--secondary-color) !important;
+  color: #fff !important;
+  border-color: var(--secondary-color) !important;
+}
+
+.offcanvas-body .btn-primary {
+  width: 215px !important; /* matches width of the two toggles + gap */
+  min-width: 215px !important;
+  max-width: 215px !important;
+  height: 40px !important;
+  border-radius: 20px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* ==========================================
+   Inner Pages Hero Section Height Increase
+   ========================================== */
+.inner-hero {
+  padding: 14rem 0 10rem !important;
+  min-height: 45vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Increased heights for 768px, 1024px, 1440px specifically */
+@media (min-width: 768px) {
+  .inner-hero {
+    padding: 18rem 0 14rem !important;
+    min-height: 50vh !important;
+  }
+}
+@media (min-width: 1024px) {
+  .inner-hero {
+    padding: 22rem 0 16rem !important;
+    min-height: 55vh !important;
+  }
+}
+@media (min-width: 1440px) {
+  .inner-hero {
+    padding: 26rem 0 18rem !important;
+    min-height: 60vh !important;
+  }
+}
+
+/* ==========================================
+   Home 1 Hero Buttons Centering Query
+   ========================================== */
+@media (max-width: 991px) {
+  .hero-section .d-flex.gap-3.flex-wrap {
+    justify-content: center !important;
+  }
+}
+@media (min-width: 1200px) {
+  .hero-section .d-flex.gap-3.flex-wrap {
+    justify-content: center !important;
+  }
+}
+
+/* ==========================================
+   Theme-Aware Auth Page Styles
+   ========================================== */
+.auth-body {
+  background-color: var(--bg-color) !important;
+  background-image: linear-gradient(135deg, var(--surface-color) 0%, var(--bg-color) 100%) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  position: relative !important;
+  padding: 5rem 1.5rem 2rem !important;
+  transition: background-color var(--transition-speed);
+}
+
+.auth-overlay {
+  display: none !important; /* Hide dark overlay in light mode */
+}
+
+/* Auth card adjustments for light/dark themes */
+.auth-card {
+  background: var(--surface-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 20px !important;
+  padding: 3rem !important;
+  width: 100% !important;
+  max-width: 450px !important;
+  z-index: 1 !important;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.06) !important;
+  color: var(--text-color) !important;
+  transition: background-color var(--transition-speed), color var(--transition-speed), border-color var(--transition-speed) !important;
+}
+
+/* Slightly wider card for signup.html */
+.auth-body:has(form.needs-validation) .auth-card {
+  max-width: 500px !important;
+}
+
+.auth-card .auth-logo svg {
+  height: 44px !important;
+  fill: var(--primary-color) !important;
+}
+
+.auth-card .form-control {
+  background: var(--bg-color) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+  padding: 0.8rem 1rem !important;
+}
+
+.auth-card .form-control::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 0.7 !important;
+}
+
+.auth-card input[type="password"], 
+.auth-card input[type="text"][id*="passwordInput"] {
+  padding-inline-end: 40px !important;
+}
+
+.auth-card .form-control:focus {
+  border-color: var(--secondary-color) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15) !important;
+  background: var(--bg-color) !important;
+  color: var(--text-color) !important;
+}
+
+.auth-card .form-label {
+  font-weight: 500 !important;
+  color: var(--text-color) !important;
+  font-size: 0.9rem !important;
+}
+
+.social-btn {
+  background: var(--bg-color) !important;
+  border: 1px solid var(--border-color) !important;
+  color: var(--text-color) !important;
+  transition: all 0.3s ease !important;
+}
+
+.social-btn:hover {
+  background: var(--surface-color) !important;
+  border-color: var(--secondary-color) !important;
+  color: var(--secondary-color) !important;
+}
+
+.btn-toggle-password {
+  position: absolute !important;
+  inset-inline-end: 10px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: none !important;
+  border: none !important;
+  color: var(--text-muted) !important;
+  cursor: pointer !important;
+}
+
+.btn-toggle-password:hover {
+  color: var(--text-color) !important;
+}
+
+.auth-toggles {
+  position: absolute !important;
+  top: 1.5rem !important;
+  right: 1.5rem !important;
+  z-index: 2 !important;
+  display: flex !important;
+  gap: 10px !important;
+}
+
+.auth-toggles button {
+  background: var(--surface-color) !important;
+  color: var(--text-color) !important;
+  border: 1px solid var(--border-color) !important;
+  border-radius: 50% !important;
+  width: 40px !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05) !important;
+  transition: all 0.3s ease !important;
+}
+.auth-toggles button:hover {
+  border-color: var(--secondary-color) !important;
+  color: var(--secondary-color) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Fix text visibility inside auth pages when in light mode */
+.auth-card .text-white-50 {
+  color: var(--text-muted) !important;
+}
+.auth-card .text-white {
+  color: var(--text-color) !important;
+}
+.auth-card .form-check-label {
+  color: var(--text-muted) !important;
+}
+
+/* Dark mode specific adjustments for auth card text & shadow */
+[data-theme="dark"] .auth-card {
+  box-shadow: 0 20px 45px rgba(0,0,0,0.3) !important;
+}
+[data-theme="dark"] .auth-card .text-white-50 {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+[data-theme="dark"] .auth-card .text-white {
+  color: #ffffff !important;
+}
+[data-theme="dark"] .auth-card .form-check-label {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* ==========================================
+   Footer Back to Top Link Sizing
+   ========================================== */
+footer .text-md-end small a,
+footer a[onclick*="window.scrollTo"] {
+  font-size: 1rem !important;
+  font-weight: 500 !important;
+  opacity: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  color: var(--text-color) !important;
+  transition: color 0.3s ease !important;
+}
+footer .text-md-end small a:hover,
+footer a[onclick*="window.scrollTo"]:hover {
+  color: var(--secondary-color) !important;
+}
+
+/* ==========================================
+   Auth Page Hover/Highlight Effects
+   ========================================== */
+.auth-card a:not(.auth-logo) {
+  transition: all 0.3s ease !important;
+}
+.auth-card a:not(.auth-logo):hover {
+  color: var(--secondary-hover) !important;
+  text-shadow: 0 0 10px rgba(16, 185, 129, 0.4) !important;
+  text-decoration: underline !important;
+}
+.auth-card .btn-primary {
+  transition: all 0.3s ease !important;
+}
+.auth-card .btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.4) !important;
+  background-color: var(--secondary-hover) !important;
+  border-color: var(--secondary-hover) !important;
+}
+.social-btn {
+  transition: all 0.3s ease !important;
+}
+.social-btn:hover {
+  background: var(--bg-color) !important;
+  border-color: var(--secondary-color) !important;
+  color: var(--secondary-color) !important;
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 12px rgba(16, 185, 129, 0.15) !important;
+}
+.btn-toggle-password {
+  transition: all 0.3s ease !important;
+}
+.btn-toggle-password:hover {
+  color: var(--secondary-color) !important;
+  transform: translateY(-50%) scale(1.2) !important;
+}
+
+/* ==========================================
+   Contact Page 2x2 Layout at 768px (Tablet)
+   ========================================== */
+@media (min-width: 768px) and (max-width: 991px) {
+  .contact-cards-container {
+    display: grid !important;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 1.5rem !important;
+  }
+  .contact-cards-container .contact-info-card {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    align-items: center !important;
+  }
+}
+
+/* ==========================================
+   Auth Page Card Responsive Sizes
+   ========================================== */
+@media (min-width: 768px) {
+  .auth-card {
+    max-width: 550px !important;
+    padding: 3.5rem !important;
+  }
+  .auth-body:has(form.needs-validation) .auth-card {
+    max-width: 600px !important;
+  }
+}
+@media (min-width: 1024px) {
+  .auth-card {
+    max-width: 650px !important;
+    padding: 4rem !important;
+  }
+  .auth-body:has(form.needs-validation) .auth-card {
+    max-width: 700px !important;
+  }
+}
+
+/* ==========================================
+   Global Brand Style Normalization
+   ========================================== */
+.navbar-brand,
+footer .navbar-brand,
+.auth-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  text-decoration: none !important;
+}
+
+.navbar-brand svg,
+footer .navbar-brand svg,
+.auth-logo svg {
+  height: 40px !important;
+  width: 40px !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar-brand span,
+footer .navbar-brand span,
+.auth-logo span {
+  font-size: 1.25rem !important; /* same as index page headers brand name */
+  font-weight: 600 !important;
+  margin-left: 10px !important;
+  color: var(--text-color) !important; /* theme-aware */
+  background: none !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+
+/* RTL layout support for brand */
+[dir="rtl"] .navbar-brand span,
+[dir="rtl"] footer .navbar-brand span,
+[dir="rtl"] .auth-logo span {
+  margin-left: 0 !important;
+  margin-right: 10px !important;
+}
+
+/* ==========================================
+   Gallery Grid Centering at 768px (Tablet)
+   ========================================== */
+@media (min-width: 577px) and (max-width: 991px) {
+  .gallery-grid .gallery-item:nth-child(3) {
+    grid-column: span 2 !important;
+    justify-self: center !important;
+    width: calc(50% - 0.75rem) !important;
+  }
+}
+
+/* ==========================================
+   About Page Story Section Image Size
+   ========================================== */
+@media (min-width: 1024px) {
+  .about-story-img {
+    min-height: 520px !important;
+    width: 100% !important;
+    object-fit: cover !important;
+  }
+}
+
+
+

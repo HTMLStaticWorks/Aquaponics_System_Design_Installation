@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquaponics | Advanced Aquaponics Solutions</title>
+    <meta name="description" content="Premium Aquaponics. Explore home and commercial system packages, biological filtration, and sustainable farming methods.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Home 2 Specific Styles */
+
+        /* 1. Hero Zoom */
+        .hero-2 {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            justify-content: center;
+            text-align: center;
+            color: #fff;
+        }
+
+        .hero-bg-zoom {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('images/hero_bg_home2_1781934394224.png');
+            background-size: cover;
+            background-position: center;
+            animation: zoomBg 20s infinite alternate;
+            z-index: -2;
+        }
+
+        .hero-2 .dark-overlay {
+            z-index: -1;
+            background: linear-gradient(rgba(11, 28, 44, 0.7), rgba(0, 0, 0, 0.8));
+        }
+
+        @keyframes zoomBg {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.15);
+            }
+        }
+
+        /* 2. Horizontal Card Reveal */
+        .horizontal-scroller {
+            display: flex;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 2rem 1rem 4rem;
+            scrollbar-width: none;
+            /* Firefox */
+        }
+
+        .horizontal-scroller::-webkit-scrollbar {
+            display: none;
+            /* Chrome */
+        }
+
+        .horizontal-card {
+            width: 320px;
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .horizontal-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--secondary-color);
+        }
+
+        .horizontal-card img {
+            height: 250px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .horizontal-card-body {
+            padding: 2rem;
+        }
+
+        /* arrange THE COMPONENTS section cards like 2*2 in 1024px and 768px */
+        @media (min-width: 768px) and (max-width: 1024px) {
+            .horizontal-scroller {
+                display: grid !important;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 2rem !important;
+                overflow-x: hidden !important;
+                padding: 2rem 1rem !important;
+            }
+            .horizontal-card {
+                width: 100% !important;
+                flex-shrink: 0 !important;
+            }
+            /* increses the image hight in THE COMPONENTS section in 768px keep 2*2 */
+            .horizontal-card img {
+                height: 350px !important;
+            }
+        }
+
+        @media (max-width: 767px) {
+            .horizontal-scroller {
+                flex-direction: column;
+                overflow-x: hidden;
+                padding: 1rem 1rem 2rem;
+            }
+            .horizontal-card {
+                width: 100%;
+            }
+        }
+
+        /* 4. Timeline Animation */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--border-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px var(--bg-color);
+            z-index: 1;
+        }
+
+        /* 5. Hover Panels & Sectors Grid */
+        .hover-panels-container {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 1.5rem !important;
+            height: auto !important;
+        }
+
+        .hover-panel {
+            position: relative !important;
+            border-radius: 12px !important;
+            overflow: hidden !important;
+            cursor: pointer !important;
+            height: 380px !important;
+            flex: none !important;
+        }
+
+        .hover-panel:nth-child(3) {
+            grid-column: span 2 !important;
+            justify-self: center !important;
+            width: calc(50% - 0.75rem) !important;
+        }
+
+        .hover-panel img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+            transition: none !important; /* disable zoom/scale transition */
+        }
+
+        .hover-panel:hover img {
+            transform: none !important; /* image must not zoom */
+        }
+
+        .hover-panel-content {
+            position: absolute !important;
+            bottom: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            padding: 2rem !important;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) 70%, transparent) !important;
+            color: #fff !important;
+            opacity: 0 !important;
+            transform: translateY(20px) !important;
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            white-space: normal !important;
+        }
+
+        .hover-panel:hover .hover-panel-content {
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+        }
+
+        @media (max-width: 767px) {
+            .hover-panels-container {
+                grid-template-columns: 1fr !important;
+                gap: 1.5rem !important;
+            }
+            .hover-panel {
+                height: 300px !important;
+            }
+            .hover-panel:nth-child(3) {
+                grid-column: span 1 !important;
+                width: 100% !important;
+            }
+            .hover-panel-content {
+                opacity: 1 !important;
+                transform: translateY(0) !important;
+                padding: 1.5rem !important;
+            }
+        }
+
+        /* Ecosystem Design First custom sizes */
+        .ecosystem-section {
+            margin-top: 0 !important;
+            padding-top: 11rem !important;
+        }
+
+        @media (min-width: 1024px) {
+            .ecosystem-section .ecosystem-img {
+                height: 520px !important;
+                width: 100% !important;
+                object-fit: cover !important;
+            }
+        }
+
+
+        /* 6. CTA Particle Effects */
+        .cta-section {
+            background-color: var(--primary-color);
+            color: #fff;
+            padding: 8rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0.3;
+            animation: float-up 10s infinite linear;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 0.3;
+            }
+
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
+        }
+    </style>
+    
+    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Header (Same as Home 1) -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                    <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                    <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                </svg>
+                <span class="ms-2">Aquaponics</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="theme-toggle-btn btn btn-link text-decoration-none p-0" aria-label="Toggle Theme"><i
+                            class="bi bi-moon-fill text-muted fs-5"></i></button>
+                    <button class="rtl-toggle-btn btn btn-link text-decoration-none text-muted fw-semibold p-0"
+                        aria-label="Toggle RTL">RTL</button>
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" style="background: var(--bg-color);">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold" style="color: var(--text-color);">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+                style="filter: invert(var(--bs-btn-close-white-filter, 0));"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item mt-3"><a href="login.html" class="btn btn-primary w-100">Login</a></li>
+                <li class="nav-item mt-3 d-flex gap-2">
+                    <button class="theme-toggle-btn btn btn-outline w-50"><i class="bi bi-moon-fill"></i> Theme</button>
+                    <button class="rtl-toggle-btn btn btn-outline w-50">RTL</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="hero-2">
+        <div class="hero-bg-zoom" style="background-image: url('https://images.pexels.com/photos/10759530/pexels-photo-10759530.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+        <div class="dark-overlay"></div>
+        <div class="container position-relative z-1 reveal reveal-zoom">
+            <h1 class="display-2 fw-bold mb-4">Elevating Sustainable Agriculture</h1>
+            <p class="lead fs-3 mb-5 mx-auto" style="max-width: 800px; color: rgba(255,255,255,0.8);">Aquaponics is a sustainable farming method that combines aquaculture (raising fish) and hydroponics (growing plants in water). We explain core biological principles, present custom system packages for home and commercial growers, and showcase farm case studies.</p>
+            <div class="d-flex justify-content-center gap-4 flex-wrap">
+                <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5">Discuss Your Project</a>
+                <a href="services.html" class="btn btn-outline-light btn-lg rounded-pill px-5">Explore Systems</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Components Overview -->
+    <section class="section-padding overflow-hidden">
+        <div class="container-fluid px-0">
+            <div class="container mb-5 reveal reveal-fade-up">
+                <span class="text-secondary-brand fw-semibold text-uppercase">The Components</span>
+                <h2 class="fw-bold mt-2">Specialized Aquaponics Hardware</h2>
+            </div>
+            <!-- Horizontal Scroll Reveal -->
+            <div class="horizontal-scroller reveal reveal-fade-left">
+                <div class="horizontal-card">
+                    <img src="https://images.pexels.com/photos/16140131/pexels-photo-16140131.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Biofilters">
+                    <div class="horizontal-card-body">
+                        <h4 class="fw-bold">Commercial Biofilters</h4>
+                        <p class="text-muted">High surface-area moving bed bioreactors (MBBR) for rapid nitrification.</p>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img src="https://images.pexels.com/photos/7658742/pexels-photo-7658742.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rearing Tanks">
+                    <div class="horizontal-card-body">
+                        <h4 class="fw-bold">Primary Rearing Tanks</h4>
+                        <p class="text-muted">Self-cleaning radial flow designs optimizing fish health and solid removal.</p>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img src="https://images.pexels.com/photos/4392683/pexels-photo-4392683.jpeg?auto=compress&cs=tinysrgb&w=600" alt="NFT Racks">
+                    <div class="horizontal-card-body">
+                        <h4 class="fw-bold">NFT Racking Systems</h4>
+                        <p class="text-muted">Food-grade channels tailored for fast-growing leafy greens and herbs.</p>
+                    </div>
+                </div>
+                <div class="horizontal-card">
+                    <img src="https://images.pexels.com/photos/4143714/pexels-photo-4143714.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mineralization">
+                    <div class="horizontal-card-body">
+                        <h4 class="fw-bold">Mineralization Tanks</h4>
+                        <p class="text-muted">Aerobic digesters that convert solid fish waste into plant-available nutrients.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Aquaponics Solutions -->
+    <section class="section-padding bg-surface-color ecosystem-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 reveal reveal-fade-right">
+                    <img src="https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=800"
+                        alt="Aquaponics Solutions" class="img-fluid rounded-4 shadow-lg ecosystem-img">
+                </div>
+                <div class="col-lg-6 reveal reveal-fade-left">
+                    <span class="text-secondary-brand fw-semibold text-uppercase">Ecosystem Design First</span>
+                    <h2 class="fw-bold mt-2 mb-4">Complex Farm Operations</h2>
+                    <p class="text-muted mb-4">Our solutions begin long before the fish arrive on site. We provide comprehensive engineered system plans, custom hardware fabrication, and biological load calculations.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-3 d-flex align-items-center gap-3">
+                            <i class="bi bi-droplet-half text-primary-brand fs-4"></i>
+                            <span class="fs-5 fw-medium">Water Chemistry Modeling</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center gap-3">
+                            <i class="bi bi-diagram-3-fill text-primary-brand fs-4"></i>
+                            <span class="fs-5 fw-medium">Custom Biofilter Design</span>
+                        </li>
+                        <li class="mb-3 d-flex align-items-center gap-3">
+                            <i class="bi bi-thermometer-sun text-primary-brand fs-4"></i>
+                            <span class="fs-5 fw-medium">Climate & HVAC Integration</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Aquaponic Cycling & SOPs -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-5 mb-5 mb-lg-0 reveal reveal-fade-up">
+                    <h2 class="fw-bold mb-4">Rigorous Biological SOPs</h2>
+                    <p class="text-muted mb-4">Ecosystem stability requires strict biological protocols. Our systems are commissioned with detailed standard operating procedures to ensure bacterial colonies flourish and fish stress is eliminated.</p>
+                    <img src="https://images.pexels.com/photos/3735747/pexels-photo-3735747.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Water Chemist Monitoring"
+                        class="img-fluid rounded-4 shadow">
+                </div>
+                <div class="col-lg-6 offset-lg-1 reveal reveal-slide-up">
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4 class="fw-bold">1. Pre-Seeding Cycle</h4>
+                            <p class="text-muted">Establishing robust biological colonies using pure ammonia before introducing any marine life to protect stock.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="fw-bold">2. Water Chemistry Monitoring</h4>
+                            <p class="text-muted">Daily assessment of pH levels, ammonium, nitrites, nitrates, and dissolved oxygen parameters.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="fw-bold">3. Waste Mineralization</h4>
+                            <p class="text-muted">Converting solid waste into plant-available nutrients using specialized aeration digest tanks.</p>
+                        </div>
+                        <div class="timeline-item">
+                            <h4 class="fw-bold">4. Biosecurity Protocols</h4>
+                            <p class="text-muted">Strict organic farming standards, maintaining zero chemical pesticides and using natural pest management.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Sectors Served -->
+    <section class="section-padding bg-surface-color">
+        <div class="container">
+            <div class="text-center mb-5 reveal reveal-fade-up">
+                <span class="text-secondary-brand fw-semibold text-uppercase">Sectors</span>
+                <h2 class="fw-bold mt-2">Serving Sustainable Sectors</h2>
+            </div>
+
+            <div class="hover-panels-container reveal reveal-zoom">
+                <div class="hover-panel">
+                    <img src="https://images.pexels.com/photos/2886937/pexels-photo-2886937.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Commercial Greenhouses">
+                    <div class="hover-panel-content">
+                        <h3 class="fw-bold mb-0">Commercial Greenhouses</h3>
+                        <p class="d-none d-md-block mb-0 text-white-50 mt-2">Large-scale commercial crop production and high-density aquaculture systems.</p>
+                    </div>
+                </div>
+                <div class="hover-panel">
+                    <img src="https://images.pexels.com/photos/8454512/pexels-photo-8454512.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Educational Facilities">
+                    <div class="hover-panel-content">
+                        <h3 class="fw-bold mb-0">Educational & Research</h3>
+                        <p class="d-none d-md-block mb-0 text-white-50 mt-2">Custom layouts for universities, high schools, and institutional labs.</p>
+                    </div>
+                </div>
+                <div class="hover-panel">
+                    <img src="https://images.pexels.com/photos/3074984/pexels-photo-3074984.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Urban & Vertical Farming">
+                    <div class="hover-panel-content">
+                        <h3 class="fw-bold mb-0">Urban & Vertical Farms</h3>
+                        <p class="d-none d-md-block mb-0 text-white-50 mt-2">Space-optimized rooftop and indoor operations in urban centers.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CTA Section (Particle Effects) -->
+    <section class="cta-section text-center">
+        <!-- Particles generated via JS -->
+        <div id="particles-container"></div>
+
+        <div class="container position-relative z-1 reveal reveal-slide-up">
+            <h2 class="display-4 fw-bold mb-4">Ready to Design Your Aquaponic Facility?</h2>
+            <p class="lead mb-5 mx-auto" style="max-width: 600px;">Contact our engineering team to discuss feasibility, biological loading, and custom system configurations.</p>
+            <a href="booking.html" class="btn btn-light btn-lg text-primary-brand fw-bold px-5 py-3 rounded-pill">Start Designing Today</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand d-flex align-items-center mb-4 text-decoration-none" href="index.html">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                            <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                            <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                        </svg>
+                        <span class="fs-4 fw-bold ms-2" style="color: var(--text-color);">Aquaponics</span>
+                    </a>
+                    <p>Premium aquaponics system design and installation for home growers, educational facilities, and commercial farms worldwide.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white fs-5"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Systems</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#">Media Beds</a></li>
+                        <li><a href="#">DWC Rafts</a></li>
+                        <li><a href="#">NFT Channels</a></li>
+                        <li><a href="#">Vertical Towers</a></li>
+                        <li><a href="#">Biofiltration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe for farming insights and system updates.</p>
+                    <form class="d-flex gap-2 mt-3">
+                        <input type="email" class="form-control" placeholder="Email address" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="row footer-bottom align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <small>&copy; 2026 Aquaponics. All rights reserved.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <small>
+                        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to Top
+                            <i class="bi bi-arrow-up"></i></a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+    <script>
+        // Particle Effect Generator for Home 2 CTA
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('particles-container');
+            if (container) {
+                for (let i = 0; i < 30; i++) {
+                    let particle = document.createElement('div');
+                    particle.classList.add('particle');
+
+                    // Randomize size, position, and animation delay
+                    let size = Math.random() * 20 + 5 + 'px';
+                    particle.style.width = size;
+                    particle.style.height = size;
+                    particle.style.left = Math.random() * 100 + 'vw';
+                    particle.style.animationDuration = Math.random() * 5 + 5 + 's';
+                    particle.style.animationDelay = Math.random() * 5 + 's';
+
+                    container.appendChild(particle);
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

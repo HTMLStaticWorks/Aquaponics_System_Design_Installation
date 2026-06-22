@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Aquaponics</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* About Page Specific Styles */
+        
+        /* 1. Inner Hero */
+        .inner-hero {
+            padding: 10rem 0 6rem;
+            background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.9)), url('https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* 3. Split Reveal */
+        .split-reveal-container {
+            display: flex;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+        .split-panel {
+            flex: 1;
+            padding: 4rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+        .split-panel-1 { background-color: var(--primary-color); color: #fff; }
+        .split-panel-2 { background-color: var(--secondary-color); color: #05332f !important; }
+        .split-panel-2 p { opacity: 1 !important; font-weight: 500 !important; }
+        .split-panel:hover {
+            flex: 1.2;
+        }
+        .split-icon {
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            font-size: 15rem;
+            opacity: 0.1;
+            transform: rotate(-15deg);
+        }
+
+        @media (max-width: 768px) {
+            .split-reveal-container {
+                flex-direction: column;
+            }
+            .split-panel {
+                padding: 2.5rem;
+            }
+        }
+
+        /* 4. Hover Certificate Cards */
+        .cert-card {
+            background: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .cert-card::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 0;
+            background: var(--secondary-color);
+            z-index: -1;
+            transition: height 0.4s ease;
+        }
+        .cert-card:hover {
+            transform: translateY(-15px);
+            color: var(--primary-color);
+            border-color: var(--secondary-color);
+        }
+        .cert-card:hover::after {
+            height: 100%;
+        }
+        .cert-card i {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+            transition: transform 0.4s ease, color 0.4s ease;
+        }
+        .cert-card:hover i {
+            transform: scale(1.2);
+            color: var(--primary-color);
+        }
+        [data-theme="dark"] .cert-card i {
+            color: var(--bs-body-color);
+        }
+        [data-theme="dark"] .cert-card:hover h4,
+        [data-theme="dark"] .cert-card:hover p,
+        [data-theme="dark"] .cert-card:hover i {
+            color: var(--primary-color) !important;
+        }
+
+        /* 5. Lift Hover Cards (Team) */
+        .team-card {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            background: var(--surface-color);
+        }
+        .team-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .team-info {
+            padding: 1.5rem;
+            background: var(--surface-color);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s ease, background 0.4s ease;
+        }
+        .team-social {
+            position: absolute;
+            top: -40px;
+            right: 20px;
+            background: var(--secondary-color);
+            padding: 0.5rem 1rem;
+            border-radius: 20px 20px 0 0;
+            display: flex;
+            gap: 10px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+        }
+        .team-social a { color: var(--primary-color); font-size: 1.2rem; }
+        .team-social a:hover { color: #fff; }
+        
+        .team-card:hover img {
+            transform: scale(1.05) translateY(-10px);
+        }
+        .team-card:hover .team-info {
+            transform: translateY(-10px);
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .team-card:hover .team-info p {
+            color: rgba(255,255,255,0.7) !important;
+        }
+        .team-card:hover .team-social {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+    
+    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                    <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                    <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                </svg>
+                <span class="ms-2">Aquaponics</span>
+            </a>
+            
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="theme-toggle-btn btn btn-link text-decoration-none p-0" aria-label="Toggle Theme"><i class="bi bi-moon-fill text-muted fs-5"></i></button>
+                    <button class="rtl-toggle-btn btn btn-link text-decoration-none text-muted fw-semibold p-0" aria-label="Toggle RTL">RTL</button>
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" style="background: var(--bg-color);">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold" style="color: var(--text-color);">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close" style="filter: invert(var(--bs-btn-close-white-filter, 0));"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item mt-3"><a href="login.html" class="btn btn-primary w-100">Login</a></li>
+                <li class="nav-item mt-3 d-flex gap-2">
+                    <button class="theme-toggle-btn btn btn-outline w-50"><i class="bi bi-moon-fill"></i> Theme</button>
+                    <button class="rtl-toggle-btn btn btn-outline w-50">RTL</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="inner-hero reveal reveal-fade-up">
+        <div class="container">
+            <h1 class="display-3 fw-bold mb-2">Who We Are</h1>
+            <p class="lead opacity-75">Pioneering sustainable aquaponics system design and installation.</p>
+        </div>
+    </section>
+
+    <!-- 2. Company Overview -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal reveal-fade-right stagger-1">
+                    <span class="text-secondary-brand fw-semibold text-uppercase">Our Story</span>
+                    <h2 class="fw-bold mt-2 mb-4">Pioneering Soil-less Farming Since 2012</h2>
+                    <p class="text-muted fs-5 mb-4">Aquaponics is a sustainable farming method that combines aquaculture (raising fish) and hydroponics (growing plants in water). We started with a simple backyard media bed design and a vision to make agriculture sustainable and localized farm case studies.</p>
+                    
+                    <div class="row mt-5 g-4 text-center text-lg-start">
+                        <div class="col-6 col-md-4">
+                            <h3 class="fw-bold text-primary-brand mb-1"><span class="counter">14</span>+</h3>
+                            <p class="text-muted small fw-semibold">Years Experience</p>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <h3 class="fw-bold text-primary-brand mb-1"><span class="counter">250</span>+</h3>
+                            <p class="text-muted small fw-semibold">Systems Installed</p>
+                        </div>
+                        <div class="col-6 col-md-4">
+                            <h3 class="fw-bold text-primary-brand mb-1"><span class="counter">95</span>%</h3>
+                            <p class="text-muted small fw-semibold">Water Recirculated</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 reveal reveal-fade-up stagger-2">
+                    <div class="position-relative">
+                        <img src="https://images.pexels.com/photos/10759530/pexels-photo-10759530.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aquaponics Operations" class="img-fluid rounded-4 shadow-lg about-story-img">
+                        <div class="position-absolute bottom-0 start-0 bg-secondary-brand p-4 rounded-end-4 text-primary-brand fw-bold shadow-lg transform-translate-y-50">
+                            "Nurturing the future of sustainable food systems."
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Mission & Vision -->
+    <section class="section-padding bg-surface-color">
+        <div class="container">
+            <div class="split-reveal-container reveal reveal-fade-up">
+                <div class="split-panel split-panel-1">
+                    <i class="bi bi-bullseye split-icon"></i>
+                    <h2 class="fw-bold mb-4">Our Mission</h2>
+                    <p class="fs-5 opacity-75">To provide innovative, efficient, and scientifically designed aquaponic food production systems that enable communities and growers to produce organic crops and fish, while conserving water and promoting ecological balance.</p>
+                </div>
+                <div class="split-panel split-panel-2">
+                    <i class="bi bi-eye-fill split-icon"></i>
+                    <h2 class="fw-bold mb-4">Our Vision</h2>
+                    <p class="fs-5 opacity-75">To be the undisputed leader in localized agricultural engineering, recognized for our cutting-edge biofilter research, recirculating systems, and commitment to global food security.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Certifications & Compliance -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="text-center mb-5 reveal reveal-fade-up">
+                <span class="text-secondary-brand fw-semibold text-uppercase">Standards</span>
+                <h2 class="fw-bold mt-2">Industry-Leading Certifications</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal reveal-zoom stagger-1">
+                    <div class="cert-card h-100 d-flex flex-column justify-content-center">
+                        <i class="bi bi-patch-check"></i>
+                        <h4 class="fw-bold">Organic Standard</h4>
+                        <p class="text-muted mb-0 small">Conforming to organic crop and aquaculture designs.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal reveal-zoom stagger-2">
+                    <div class="cert-card h-100 d-flex flex-column justify-content-center">
+                        <i class="bi bi-droplet-fill"></i>
+                        <h4 class="fw-bold">Water Safety</h4>
+                        <p class="text-muted mb-0 small">Ensuring strict chemical-free filtration and pathogen control.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal reveal-zoom stagger-3">
+                    <div class="cert-card h-100 d-flex flex-column justify-content-center">
+                        <i class="bi bi-shield-check"></i>
+                        <h4 class="fw-bold">Biologist Approved</h4>
+                        <p class="text-muted mb-0 small">All systems vetted by professional marine biologists.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal reveal-zoom stagger-4">
+                    <div class="cert-card h-100 d-flex flex-column justify-content-center">
+                        <i class="bi bi-award"></i>
+                        <h4 class="fw-bold">RAS Engineering</h4>
+                        <p class="text-muted mb-0 small">Recirculating Aquaculture Systems engineered for energy efficiency.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Expert Operators & Team -->
+    <section class="section-padding bg-surface-color">
+        <div class="container">
+            <div class="text-center mb-5 reveal reveal-fade-up">
+                <span class="text-secondary-brand fw-semibold text-uppercase">Our People</span>
+                <h2 class="fw-bold mt-2">Meet Our Experts</h2>
+            </div>
+            <div class="row g-4 justify-content-center">
+                <div class="col-md-6 col-lg-4 reveal reveal-fade-up stagger-1">
+                    <div class="team-card">
+                        <img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Dr. Robert Vance">
+                        <div class="team-info">
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                            </div>
+                            <h4 class="fw-bold mb-1">Dr. Robert Vance</h4>
+                            <p class="text-primary-brand fw-semibold mb-0">Director of Bio-Engineering</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal reveal-fade-up stagger-2">
+                    <div class="team-card">
+                        <img src="https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Elena Rostova">
+                        <div class="team-info">
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                            </div>
+                            <h4 class="fw-bold mb-1">Elena Rostova</h4>
+                            <p class="text-primary-brand fw-semibold mb-0">Chief Aquaculture Specialist</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal reveal-fade-up stagger-3">
+                    <div class="team-card">
+                        <img src="https://images.pexels.com/photos/2182970/pexels-photo-2182970.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Marcus Thorne">
+                        <div class="team-info">
+                            <div class="team-social">
+                                <a href="#"><i class="bi bi-linkedin"></i></a>
+                                <a href="#"><i class="bi bi-envelope-fill"></i></a>
+                            </div>
+                            <h4 class="fw-bold mb-1">Marcus Thorne</h4>
+                            <p class="text-primary-brand fw-semibold mb-0">System Layout Architect</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand d-flex align-items-center mb-4 text-decoration-none" href="index.html">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                            <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                            <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                        </svg>
+                        <span class="fs-4 fw-bold ms-2" style="color: var(--text-color);">Aquaponics</span>
+                    </a>
+                    <p>Premium aquaponics system design and installation for home growers, educational facilities, and commercial farms worldwide.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white fs-5"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Systems</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#">Media Beds</a></li>
+                        <li><a href="#">DWC Rafts</a></li>
+                        <li><a href="#">NFT Channels</a></li>
+                        <li><a href="#">Vertical Towers</a></li>
+                        <li><a href="#">Biofiltration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe for farming insights and system updates.</p>
+                    <form class="d-flex gap-2 mt-3">
+                        <input type="email" class="form-control" placeholder="Email address" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="row footer-bottom align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <small>&copy; 2026 Aquaponics. All rights reserved.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <small>
+                        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to Top <i class="bi bi-arrow-up"></i></a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+</html>
+
+
+
+
+
+

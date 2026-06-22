@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Portfolio | Aquaponics</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Gallery Specific Styles */
+
+        .inner-hero {
+            padding: 10rem 0 6rem;
+            background-image: linear-gradient(rgba(26, 26, 26, 0.8), rgba(26, 26, 26, 0.9)), url('https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #fff;
+            text-align: center;
+        }
+
+        /* Equal Box Grid */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .gallery-item {
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            aspect-ratio: 4 / 3;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(26, 26, 26, 0.85);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            padding: 1.5rem;
+            transition: opacity 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay h4,
+        .gallery-overlay p {
+            color: #fff !important;
+            margin: 0 !important;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            transform: translateY(15px);
+            opacity: 0;
+            text-align: center !important;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.2rem !important;
+            font-weight: 600 !important;
+        }
+
+        .gallery-overlay p {
+            font-size: 0.85rem !important;
+            color: var(--secondary-color) !important;
+            margin-top: 5px !important;
+            font-weight: 500 !important;
+        }
+
+        .gallery-overlay i {
+            color: var(--secondary-color);
+            font-size: 2rem !important;
+            margin-top: 12px;
+            transform: translateY(15px);
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            opacity: 0;
+        }
+
+        .gallery-item:hover .gallery-overlay h4,
+        .gallery-item:hover .gallery-overlay p,
+        .gallery-item:hover .gallery-overlay i {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Video Showcase */
+        .video-showcase {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-showcase img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+            filter: brightness(0.6);
+        }
+
+        .play-button {
+            position: relative;
+            z-index: 1;
+            width: 100px;
+            height: 100px;
+            background: rgba(16, 185, 129, 0.9);
+            /* Brand secondary green */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            color: #fff;
+            font-size: 3rem;
+            padding-left: 10px;
+            /* Optical alignment */
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 0 15px rgba(16, 185, 129, 0.3);
+        }
+    </style>
+    
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                    <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                    <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                </svg>
+                <span class="ms-2">Aquaponics</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="offcanvas"
+                data-bs-target="#offcanvasNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse d-none d-lg-flex" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+                <div class="d-flex align-items-center gap-3">
+                    <button class="theme-toggle-btn btn btn-link text-decoration-none p-0" aria-label="Toggle Theme"><i
+                            class="bi bi-moon-fill text-muted fs-5"></i></button>
+                    <button class="rtl-toggle-btn btn btn-link text-decoration-none text-muted fw-semibold p-0"
+                        aria-label="Toggle RTL">RTL</button>
+                    <a href="login.html" class="btn btn-outline">Login</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Offcanvas -->
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasNavbar" style="background: var(--bg-color);">
+        <div class="offcanvas-header border-bottom border-secondary">
+            <h5 class="offcanvas-title fw-bold" style="color: var(--text-color);">Menu</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"
+                style="filter: invert(var(--bs-btn-close-white-filter, 0));"></button>
+        </div>
+        <div class="offcanvas-body">
+            <ul class="navbar-nav justify-content-end flex-grow-1 pe-3">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home 1</a></li>
+                <li class="nav-item"><a class="nav-link" href="home-2.html">Home 2</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link" href="blog.html">Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                <li class="nav-item mt-3"><a href="login.html" class="btn btn-primary w-100">Login</a></li>
+                <li class="nav-item mt-3 d-flex gap-2">
+                    <button class="theme-toggle-btn btn btn-outline w-50"><i class="bi bi-moon-fill"></i> Theme</button>
+                    <button class="rtl-toggle-btn btn btn-outline w-50">RTL</button>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 1. Hero Section -->
+    <section class="inner-hero reveal reveal-fade-up">
+        <div class="container">
+            <span class="text-secondary-brand fw-bold text-uppercase tracking-wide mb-2 d-inline-block">Case Studies & Installs</span>
+            <h1 class="display-3 fw-bold mb-3">Project Portfolio</h1>
+            <nav aria-label="breadcrumb">
+                
+            </nav>
+        </div>
+    </section>
+
+    <!-- 2. Backyard Projects -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="mb-4 text-center reveal reveal-fade-up">
+                <h3 class="fw-bold border-bottom pb-3 d-inline-block">Backyard & Hobbyist Systems</h3>
+            </div>
+            <div class="gallery-grid reveal reveal-slide-up">
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/10759530/pexels-photo-10759530.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Backyard Media Bed">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Backyard Media Bed</h4>
+                        <p class="text-secondary-brand small mb-2">Home Grower Package</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/4503269/pexels-photo-4503269.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Hobbyist Tilapia Tank">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Hobbyist Tilapia Tank</h4>
+                        <p class="text-secondary-brand small mb-2">Recirculating Aquaculture</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Home Greenhouse Setup">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Home Greenhouse Setup</h4>
+                        <p class="text-secondary-brand small mb-2">Year-round Cultivation</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Commercial Projects -->
+    <section class="section-padding bg-surface-color">
+        <div class="container">
+            <div class="mb-4 text-center reveal reveal-fade-up">
+                <h3 class="fw-bold border-bottom pb-3 d-inline-block">Commercial Greenhouses</h3>
+            </div>
+            <div class="gallery-grid reveal reveal-fade-up stagger-1">
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/2886937/pexels-photo-2886937.jpeg?auto=compress&cs=tinysrgb&w=600"
+                        alt="Commercial Greenhouse Operations">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Seattle Commercial Farm</h4>
+                        <p class="text-secondary-brand small mb-2">Case Study: 10-Ton Annual Yield</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/4588435/pexels-photo-4588435.jpeg?auto=compress&cs=tinysrgb&w=600"
+                        alt="NFT Lettuce Cultivation">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">NFT Lettuce System</h4>
+                        <p class="text-secondary-brand small mb-2">Commercial Growth Optimization</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/4143714/pexels-photo-4143714.jpeg?auto=compress&cs=tinysrgb&w=600" alt="DWC Floating Rafts">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Floating Raft Cultivation</h4>
+                        <p class="text-secondary-brand small mb-2">Ecosystem Yield Scale</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Vertical & Urban Projects -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="mb-4 text-center reveal reveal-fade-up">
+                <h3 class="fw-bold border-bottom pb-3 d-inline-block">Vertical & Urban Farms</h3>
+            </div>
+            <div class="gallery-grid reveal reveal-zoom">
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/3074984/pexels-photo-3074984.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vertical Aeroponic Towers">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Vertical Grow Towers</h4>
+                        <p class="text-secondary-brand small mb-2">High-Density Urban Agriculture</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/5699479/pexels-photo-5699479.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rooftop Aquaponics">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Rooftop Urban Farm</h4>
+                        <p class="text-secondary-brand small mb-2">Sustainable City Ecosystem</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+                <div class="gallery-item" data-bs-toggle="modal" data-bs-target="#lightboxModal">
+                    <img src="https://images.pexels.com/photos/4503273/pexels-photo-4503273.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Indoor Vertical Farm Racks">
+                    <div class="gallery-overlay">
+                        <h4 class="text-white fw-bold mb-1">Indoor R&D Grow Rack</h4>
+                        <p class="text-secondary-brand small mb-2">Precision Biological Seeding</p>
+                        <i class="bi bi-zoom-in"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Video Showcase -->
+    <section class="section-padding bg-primary-brand">
+        <div class="container">
+            <div class="text-center mb-5 reveal reveal-fade-up">
+                <span class="text-secondary-brand fw-semibold text-uppercase">Motion</span>
+                <h2 class="fw-bold text-white mt-2">Watch Us In Action</h2>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10 reveal reveal-zoom">
+                    <div class="video-showcase">
+                        <img src="https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Video Thumbnail">
+                        <div class="play-button">
+                            <i class="bi bi-play-fill"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lightbox Modal -->
+    <div class="modal fade" id="lightboxModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-xl">
+            <div class="modal-content bg-transparent border-0">
+                <div class="modal-header border-0 pb-0">
+                    <button type="button" class="btn-close btn-close-white ms-auto" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center p-0">
+                    <img src="https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=1200" class="img-fluid rounded" alt="Enlarged Project">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 pe-lg-5">
+                    <a class="navbar-brand d-flex align-items-center mb-4 text-decoration-none" href="index.html">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
+                            <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
+                            <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                        </svg>
+                        <span class="fs-4 fw-bold ms-2" style="color: var(--text-color);">Aquaponics</span>
+                    </a>
+                    <p>Premium aquaponics system design and installation for home growers, educational facilities, and commercial farms worldwide.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="text-white fs-5"><i class="bi bi-linkedin"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#" class="text-white fs-5"><i class="bi bi-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Quick Links</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="pricing.html">Pricing</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4">
+                    <h5>Systems</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="#">Media Beds</a></li>
+                        <li><a href="#">DWC Rafts</a></li>
+                        <li><a href="#">NFT Channels</a></li>
+                        <li><a href="#">Vertical Towers</a></li>
+                        <li><a href="#">Biofiltration</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5>Newsletter</h5>
+                    <p>Subscribe for farming insights and system updates.</p>
+                    <form class="d-flex gap-2 mt-3">
+                        <input type="email" class="form-control" placeholder="Email address" required>
+                        <button class="btn btn-primary" type="submit">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <div class="row footer-bottom align-items-center">
+                <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                    <small>&copy; 2026 Aquaponics. All rights reserved.</small>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <small>
+                        <a href="#" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;">Back to Top
+                            <i class="bi bi-arrow-up"></i></a>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>
