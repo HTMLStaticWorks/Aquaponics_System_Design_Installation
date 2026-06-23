@@ -35,6 +35,13 @@
             color: #fff;
         }
 
+        @media (max-width: 1024px) {
+            .hero-2 {
+                height: 65vh !important;
+                min-height: 550px !important;
+            }
+        }
+
         .hero-bg-zoom {
             position: absolute;
             top: 0;
@@ -153,6 +160,17 @@
         .timeline-item {
             position: relative;
             margin-bottom: 3rem;
+        }
+
+        .timeline {
+            counter-reset: timeline-step;
+        }
+
+        .timeline-item h4::before {
+            counter-increment: timeline-step;
+            content: counter(timeline-step) ".";
+            display: inline-block;
+            width: 30px;
         }
 
         .timeline-item::before {
@@ -288,6 +306,29 @@
                 opacity: 0;
             }
         }
+
+        .timeline-extra {
+            display: none;
+        }
+
+        /* 1440px Screen Adjustments */
+        @media (min-width: 1440px) {
+            .ecosystem-section .ecosystem-img {
+                height: 640px !important;
+            }
+            .timeline {
+                display: flex !important;
+                flex-direction: column !important;
+                justify-content: space-between !important;
+                height: 100% !important;
+            }
+            .timeline-item {
+                margin-bottom: 0 !important;
+            }
+            .timeline-extra {
+                display: block !important;
+            }
+        }
     </style>
     
     
@@ -360,11 +401,11 @@
 
     <!-- 1. Hero Section -->
     <section class="hero-2">
-        <div class="hero-bg-zoom" style="background-image: url('https://images.pexels.com/photos/10759530/pexels-photo-10759530.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');"></div>
+        <div class="hero-bg-zoom" style="background-image: url('https://imageio.forbes.com/specials-images/imageserve/142873284/0x0.jpg?format=jpg&height=900&width=1600&fit=bounds');"></div>
         <div class="dark-overlay"></div>
         <div class="container position-relative z-1 reveal reveal-zoom">
             <h1 class="display-2 fw-bold mb-4">Elevating Sustainable Agriculture</h1>
-            <p class="lead fs-3 mb-5 mx-auto" style="max-width: 800px; color: rgba(255,255,255,0.8);">Aquaponics is a sustainable farming method that combines aquaculture (raising fish) and hydroponics (growing plants in water). We explain core biological principles, present custom system packages for home and commercial growers, and showcase farm case studies.</p>
+            <p class="lead fs-3 mb-5 mx-auto" style="max-width: 800px; color: rgba(255,255,255,0.8);">We explain core biological principles, present custom system packages for home and commercial growers, and showcase farm case studies.</p>
             <div class="d-flex justify-content-center gap-4 flex-wrap">
                 <a href="contact.html" class="btn btn-primary btn-lg rounded-pill px-5">Discuss Your Project</a>
                 <a href="services.html" class="btn btn-outline-light btn-lg rounded-pill px-5">Explore Systems</a>
@@ -382,28 +423,28 @@
             <!-- Horizontal Scroll Reveal -->
             <div class="horizontal-scroller reveal reveal-fade-left">
                 <div class="horizontal-card">
-                    <img src="https://images.pexels.com/photos/16140131/pexels-photo-16140131.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Biofilters">
+                    <img src="https://cdn.shopify.com/s/files/1/2307/4917/files/Aquaponics-Biofilter-with-Media_600x600.png?v=1750580196" alt="Biofilters">
                     <div class="horizontal-card-body">
                         <h4 class="fw-bold">Commercial Biofilters</h4>
                         <p class="text-muted">High surface-area moving bed bioreactors (MBBR) for rapid nitrification.</p>
                     </div>
                 </div>
                 <div class="horizontal-card">
-                    <img src="https://images.pexels.com/photos/7658742/pexels-photo-7658742.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Rearing Tanks">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxbrTIBuLBvw24EMOeinPNAHxAN9D1KIwrbPNWefKSsw&s=10" alt="Rearing Tanks">
                     <div class="horizontal-card-body">
                         <h4 class="fw-bold">Primary Rearing Tanks</h4>
                         <p class="text-muted">Self-cleaning radial flow designs optimizing fish health and solid removal.</p>
                     </div>
                 </div>
                 <div class="horizontal-card">
-                    <img src="https://images.pexels.com/photos/4392683/pexels-photo-4392683.jpeg?auto=compress&cs=tinysrgb&w=600" alt="NFT Racks">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEg8Az-3bFIROvRz8aq-XSBoc1nbeLN2-J_cFT5TDUkneRUQNd2aPvQKk&s=10" alt="NFT Racks">
                     <div class="horizontal-card-body">
                         <h4 class="fw-bold">NFT Racking Systems</h4>
                         <p class="text-muted">Food-grade channels tailored for fast-growing leafy greens and herbs.</p>
                     </div>
                 </div>
                 <div class="horizontal-card">
-                    <img src="https://images.pexels.com/photos/4143714/pexels-photo-4143714.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Mineralization">
+                    <img src="https://i.pinimg.com/webp87/736x/e2/7b/c2/e27bc291077c88fbfde84d84aec9ba90.webp" alt="Mineralization">
                     <div class="horizontal-card-body">
                         <h4 class="fw-bold">Mineralization Tanks</h4>
                         <p class="text-muted">Aerobic digesters that convert solid fish waste into plant-available nutrients.</p>
@@ -418,7 +459,7 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-5 mb-lg-0 reveal reveal-fade-right">
-                    <img src="https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=800"
+                    <img src="https://i.pinimg.com/736x/53/a5/a9/53a5a94c82e87688f0ff3fc2f98504b5.jpg"
                         alt="Aquaponics Solutions" class="img-fluid rounded-4 shadow-lg ecosystem-img">
                 </div>
                 <div class="col-lg-6 reveal reveal-fade-left">
@@ -451,26 +492,38 @@
                 <div class="col-lg-5 mb-5 mb-lg-0 reveal reveal-fade-up">
                     <h2 class="fw-bold mb-4">Rigorous Biological SOPs</h2>
                     <p class="text-muted mb-4">Ecosystem stability requires strict biological protocols. Our systems are commissioned with detailed standard operating procedures to ensure bacterial colonies flourish and fish stress is eliminated.</p>
-                    <img src="https://images.pexels.com/photos/3735747/pexels-photo-3735747.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Water Chemist Monitoring"
+                    <img src="https://i.pinimg.com/webp87/736x/75/88/8d/75888df89e2fcfb3959e9d9c02f47522.webp" alt="Water Chemist Monitoring"
                         class="img-fluid rounded-4 shadow">
                 </div>
-                <div class="col-lg-6 offset-lg-1 reveal reveal-slide-up">
-                    <div class="timeline">
+                <div class="col-lg-6 offset-lg-1 reveal reveal-slide-up d-flex flex-column">
+                    <div class="timeline flex-grow-1">
                         <div class="timeline-item">
-                            <h4 class="fw-bold">1. Pre-Seeding Cycle</h4>
+                            <h4 class="fw-bold">Pre-Seeding Cycle</h4>
                             <p class="text-muted">Establishing robust biological colonies using pure ammonia before introducing any marine life to protect stock.</p>
                         </div>
                         <div class="timeline-item">
-                            <h4 class="fw-bold">2. Water Chemistry Monitoring</h4>
+                            <h4 class="fw-bold">Water Chemistry Monitoring</h4>
                             <p class="text-muted">Daily assessment of pH levels, ammonium, nitrites, nitrates, and dissolved oxygen parameters.</p>
                         </div>
                         <div class="timeline-item">
-                            <h4 class="fw-bold">3. Waste Mineralization</h4>
+                            <h4 class="fw-bold">Waste Mineralization</h4>
                             <p class="text-muted">Converting solid waste into plant-available nutrients using specialized aeration digest tanks.</p>
                         </div>
                         <div class="timeline-item">
-                            <h4 class="fw-bold">4. Biosecurity Protocols</h4>
+                            <h4 class="fw-bold">Biosecurity Protocols</h4>
                             <p class="text-muted">Strict organic farming standards, maintaining zero chemical pesticides and using natural pest management.</p>
+                        </div>
+                        <div class="timeline-item timeline-extra">
+                            <h4 class="fw-bold">Harvesting & Processing</h4>
+                            <p class="text-muted">Safe, sanitary harvesting protocols that minimize stress and maximize produce quality.</p>
+                        </div>
+                        <div class="timeline-item timeline-extra">
+                            <h4 class="fw-bold">System Maintenance</h4>
+                            <p class="text-muted">Routine cleaning of pumps, filters, and pipes to ensure continuous optimal flow and ecosystem health.</p>
+                        </div>
+                        <div class="timeline-item timeline-extra">
+                            <h4 class="fw-bold">Performance Monitoring</h4>
+                            <p class="text-muted">Regular assessment of water quality, nutrient levels, and system efficiency to maintain optimal fish health and plant growth.</p>
                         </div>
                     </div>
                 </div>
@@ -488,21 +541,21 @@
 
             <div class="hover-panels-container reveal reveal-zoom">
                 <div class="hover-panel">
-                    <img src="https://images.pexels.com/photos/2886937/pexels-photo-2886937.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Commercial Greenhouses">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJvoYTtsl0VmFpgDCUml-M7jCoQyKLJ3AswhcWGjBvWLqoYnC1UH_pR97N&s=10" alt="Commercial Greenhouses">
                     <div class="hover-panel-content">
                         <h3 class="fw-bold mb-0">Commercial Greenhouses</h3>
                         <p class="d-none d-md-block mb-0 text-white-50 mt-2">Large-scale commercial crop production and high-density aquaculture systems.</p>
                     </div>
                 </div>
                 <div class="hover-panel">
-                    <img src="https://images.pexels.com/photos/8454512/pexels-photo-8454512.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Educational Facilities">
+                    <img src="https://d3i6fh83elv35t.cloudfront.net/newshour/app/uploads/2015/06/IMG_6287-1024x667.jpg" alt="Educational Facilities">
                     <div class="hover-panel-content">
                         <h3 class="fw-bold mb-0">Educational & Research</h3>
                         <p class="d-none d-md-block mb-0 text-white-50 mt-2">Custom layouts for universities, high schools, and institutional labs.</p>
                     </div>
                 </div>
                 <div class="hover-panel">
-                    <img src="https://images.pexels.com/photos/3074984/pexels-photo-3074984.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Urban & Vertical Farming">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdbw8kSlpslX8UhFbOnl7T2COoaTnFMBgQcmLaZFXuHj2178JBb7sakUOR&s=10" alt="Urban & Vertical Farming">
                     <div class="hover-panel-content">
                         <h3 class="fw-bold mb-0">Urban & Vertical Farms</h3>
                         <p class="d-none d-md-block mb-0 text-white-50 mt-2">Space-optimized rooftop and indoor operations in urban centers.</p>

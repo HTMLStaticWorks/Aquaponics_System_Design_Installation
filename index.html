@@ -29,6 +29,12 @@
             position: relative;
             overflow: hidden;
         }
+        @media (max-width: 1024px) {
+            .hero-section {
+                min-height: 70vh !important;
+                padding: 6rem 0 4rem !important;
+            }
+        }
         .hero-image-wrapper {
             position: relative;
             border-radius: 20px;
@@ -44,6 +50,11 @@
         @media (min-width: 992px) {
             .hero-image-wrapper img {
                 height: 520px !important;
+            }
+        }
+        @media (min-width: 992px) and (max-width: 1024px) {
+            .hero-image-wrapper img {
+                height: 420px !important;
             }
         }
         .floating-card {
@@ -109,16 +120,40 @@
         }
         
         .parallax-section {
-            background-image: url('https://images.pexels.com/photos/10296495/pexels-photo-10296495.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');
-            background-attachment: fixed;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-size: cover;
-            position: relative;
-            padding: 8rem 0;
-            color: #fff;
-        }
-        
+    background-image: url('https://cdn.shopify.com/s/files/1/2307/4917/files/commercia_aquaponics_system_installation_600x600.png?v=1778409766');
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: fixed;
+    position: relative;
+    padding: 8rem 0;
+    color: #fff;
+    min-height: 500px;
+    overflow: hidden;
+}
+
+@media (max-width: 1024px) {
+    .parallax-section {
+        background-attachment: scroll; /* fixed causes issues on tablets/mobile */
+        background-size: cover;
+    }
+}
+
+@media (max-width: 768px) {
+    .parallax-section {
+        background-position: center center;
+        background-size: cover;
+        min-height: 400px;
+    }
+}
+
+@media (max-width: 300px) {
+    .parallax-section {
+        background-size: cover;
+        background-position: center center;
+        min-height: 350px;
+    }
+}
         .testimonial-card {
             background: var(--surface-color);
             border: 1px solid var(--border-color);
@@ -236,7 +271,7 @@
                 <div class="col-lg-6 mb-5 mb-lg-0 reveal reveal-fade-right">
                     <span class="text-secondary-brand fw-semibold mb-2 d-block text-uppercase tracking-wide">Sustainable Agriculture</span>
                     <h1 class="display-3 fw-bold mb-4">Precision Ecosystems for <span class="text-primary-brand">Massive Yields</span></h1>
-                    <p class="lead mb-5 text-muted">Aquaponics is a sustainable farming method that combines aquaculture (raising fish) and hydroponics (growing plants in water). Our platform explains core biological principles, presents custom system packages for home and commercial growers, and showcases real-world farm case studies.</p>
+                    <p class="lead mb-5 text-muted">Aquaponics is a sustainable farming method that combines aquaculture (raising fish) and hydroponics (growing plants in water).</p>
                     <div class="d-flex gap-3 flex-wrap">
                         <a href="services.html" class="btn btn-primary btn-lg">Explore Systems</a>
                         <a href="contact.html" class="btn btn-outline btn-lg">Request Consultation</a>
@@ -244,7 +279,7 @@
                 </div>
                 <div class="col-lg-6 reveal reveal-fade-left">
                     <div class="hero-image-wrapper">
-                        <img src="https://images.pexels.com/photos/10759530/pexels-photo-10759530.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aquaponics System Design" class="img-fluid">
+                        <img src="https://borgenproject.org/wp-content/uploads/Aquaponics-in-developing-countries.jpg" alt="Aquaponics System Design" class="img-fluid">
                         <div class="floating-card d-flex align-items-center gap-3">
                             <div class="bg-primary-brand rounded-circle p-3 d-flex align-items-center justify-content-center" style="width: 60px; height: 60px;">
                                 <i class="bi bi-droplet fs-3 text-white"></i>
@@ -270,7 +305,7 @@
             <div class="row g-4">
                 <div class="col-md-6 col-lg-3 reveal reveal-fade-up stagger-1 system-config-card">
                     <div class="fleet-card">
-                        <img src="https://images.pexels.com/photos/16140131/pexels-photo-16140131.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Media Bed Aquaponics">
+                        <img src="https://www.aquanet.com/images/470dcb9ef7696a3d8eabc506a4948994c496cd44.jpg" alt="Media Bed Aquaponics">
                         <div class="fleet-card-overlay">
                             <h4 class="fw-bold">Media Beds</h4>
                             <p class="mb-0 text-white-50">High Bio-filtration</p>
@@ -279,7 +314,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3 reveal reveal-fade-up stagger-2 system-config-card">
                     <div class="fleet-card">
-                        <img src="https://images.pexels.com/photos/4143714/pexels-photo-4143714.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Deep Water Culture">
+                        <img src="https://d2t3x0k5v8rzxl.cloudfront.net/7f47e7d8-17a4-4338-bd49-6edb7d3f9b37/uploads/Images/Ebooks/Aquaponics/IMG_0859.JPG" alt="Deep Water Culture">
                         <div class="fleet-card-overlay">
                             <h4 class="fw-bold">DWC Rafts</h4>
                             <p class="mb-0 text-white-50">Commercial Leafy Greens</p>
@@ -288,7 +323,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3 reveal reveal-fade-up stagger-3 system-config-card">
                     <div class="fleet-card">
-                        <img src="https://images.pexels.com/photos/4392683/pexels-photo-4392683.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Nutrient Film Technique">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ24WwlvVP3XEtkKuORFaaarySIZ0XVPOWFV3Ii53dcUaNZ_ifodsk2i8&s=10" alt="Nutrient Film Technique">
                         <div class="fleet-card-overlay">
                             <h4 class="fw-bold">NFT Systems</h4>
                             <p class="mb-0 text-white-50">Space Optimized Channels</p>
@@ -297,7 +332,7 @@
                 </div>
                 <div class="col-md-6 col-lg-3 reveal reveal-fade-up stagger-4 system-config-card">
                     <div class="fleet-card">
-                        <img src="https://images.pexels.com/photos/4503273/pexels-photo-4503273.jpeg?auto=compress&cs=tinysrgb&w=600" alt="Vertical Towers">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/b/be/Vertical_Tower_Aquaponic_System.jpg" alt="Vertical Towers">
                         <div class="fleet-card-overlay">
                             <h4 class="fw-bold">Vertical Towers</h4>
                             <p class="mb-0 text-white-50">Urban High-Density</p>
@@ -337,8 +372,8 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-5 offset-lg-1 reveal reveal-fade-left">
-                    <img src="https://images.pexels.com/photos/7658742/pexels-photo-7658742.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Aquaponics Maximum Yield" class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25 w-100" style="object-fit: cover; aspect-ratio: 4/3;">
+                <div class="col-lg-6 reveal reveal-fade-left">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Recirculating_Aquaculture_System_7.jpg" alt="Aquaponics Maximum Yield" class="img-fluid rounded-4 shadow-lg border border-secondary border-opacity-25 w-100 yield-section-img">
                 </div>
             </div>
         </div>
