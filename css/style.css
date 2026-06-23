@@ -417,6 +417,14 @@ section ul, section ol, section .timeline,
   text-align: left !important;
   margin-top: 1.5rem;
 }
+.points-list-container .rounded-circle {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 !important;
+}
 [dir="rtl"] .points-list-container {
   align-items: flex-end !important;
   text-align: right !important;
@@ -502,6 +510,11 @@ footer h5 {
   font-weight: 600 !important;
   text-transform: uppercase;
   letter-spacing: 0.5px;
+}
+/* Border radius for hero & portfolio buttons */
+.hero-section .btn,
+.parallax-section .btn {
+  border-radius: 20px !important;
 }
 @media (min-width: 768px) and (max-width: 991px) {
   footer .row.g-4 > div {
@@ -644,8 +657,20 @@ footer h5 {
 .offcanvas-body .nav-link::after {
   display: none !important;
 }
-.offcanvas-body .nav-link:hover {
+.offcanvas-body .nav-link:hover,
+.offcanvas-body .nav-link.active {
   background: var(--surface-color) !important;
+  color: var(--secondary-color) !important;
+}
+
+/* FAQ Hover */
+.faq-btn {
+  transition: all var(--transition-speed) !important;
+}
+.faq-btn:hover {
+  color: var(--secondary-color) !important;
+}
+[data-theme="dark"] .faq-btn:hover {
   color: var(--secondary-color) !important;
 }
 
@@ -780,6 +805,7 @@ footer h5 {
   border: 1px solid var(--border-color) !important;
   color: var(--text-color) !important;
   padding: 0.8rem 1rem !important;
+  font-size: 1.05rem !important;
 }
 
 .auth-card .form-control::placeholder {
@@ -802,7 +828,20 @@ footer h5 {
 .auth-card .form-label {
   font-weight: 500 !important;
   color: var(--text-color) !important;
-  font-size: 0.9rem !important;
+  font-size: 1.05rem !important;
+}
+
+.auth-card p:not(.fs-2),
+.auth-card .small,
+.auth-card small,
+.auth-card .form-check-label {
+  font-size: 1rem !important;
+}
+
+.auth-card .btn-primary {
+  font-size: 1.1rem !important;
+  padding-top: 0.75rem !important;
+  padding-bottom: 0.75rem !important;
 }
 
 .social-btn {
