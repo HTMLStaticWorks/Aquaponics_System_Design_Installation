@@ -80,6 +80,12 @@
             /* Firefox */
         }
 
+        @media (min-width: 1400px) {
+            .horizontal-scroller {
+                justify-content: center !important;
+            }
+        }
+
         .horizontal-scroller::-webkit-scrollbar {
             display: none;
             /* Chrome */
@@ -141,50 +147,108 @@
             }
         }
 
-        /* 4. Timeline Animation */
-        .timeline {
-            position: relative;
-            padding-left: 3rem;
+        /* Redesigned Section 3: Feature Cards */
+        .feature-card {
+            display: flex;
+            gap: 1.5rem;
+            padding: 1.75rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color) !important;
+            background: var(--surface-color) !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            margin-bottom: 1.25rem;
+            text-align: left !important;
         }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 2px;
-            background: var(--border-color);
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary-color) !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
         }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 3rem;
-        }
-
-        .timeline {
-            counter-reset: timeline-step;
-        }
-
-        .timeline-item h4::before {
-            counter-increment: timeline-step;
-            content: counter(timeline-step) ".";
-            display: inline-block;
-            width: 30px;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -3rem;
-            top: 0;
-            width: 16px;
-            height: 16px;
+        .feature-card-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
             border-radius: 50%;
-            background: var(--secondary-color);
-            transform: translateX(-50%);
-            box-shadow: 0 0 0 4px var(--bg-color);
-            z-index: 1;
+            background: rgba(17, 94, 89, 0.08) !important;
+            color: var(--primary-color) !important;
+            flex-shrink: 0;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover .feature-card-icon {
+            background: var(--secondary-color) !important;
+            color: var(--bg-color) !important;
+        }
+        [data-theme="dark"] .feature-card-icon {
+            background: rgba(16, 185, 129, 0.12) !important;
+            color: var(--secondary-color) !important;
+        }
+
+        /* Redesigned Section 4: Stepper SOP Cards (No Timeline Line) */
+        .sop-container {
+            position: relative;
+        }
+        .sop-step-card {
+            position: relative;
+            background: var(--surface-color) !important;
+            border: 1px solid var(--border-color) !important;
+            border-radius: 16px;
+            padding: 1.75rem;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            text-align: left !important;
+        }
+        .sop-step-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--secondary-color) !important;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.06);
+        }
+        .sop-badge {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            background: rgba(16, 185, 129, 0.1) !important;
+            color: var(--secondary-hover) !important;
+            margin-bottom: 0.75rem;
+        }
+        [data-theme="dark"] .sop-badge {
+            background: rgba(16, 185, 129, 0.15) !important;
+            color: var(--secondary-color) !important;
+        }
+
+        /* Image Wrapper with Glass Overlay */
+        .image-overlay-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        .glass-overlay-tag {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 0.75rem 1.25rem;
+            border-radius: 30px;
+            border: 1px solid rgba(255,255,255,0.4);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+            color: #115e59;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            z-index: 5;
+        }
+        [data-theme="dark"] .glass-overlay-tag {
+            background: rgba(18, 18, 18, 0.85);
+            border-color: rgba(255,255,255,0.08);
+            color: #10b981;
         }
 
         /* 5. Hover Panels & Sectors Grid */
@@ -229,9 +293,9 @@
             padding: 2rem !important;
             background: linear-gradient(to top, rgba(0, 0, 0, 0.9), rgba(0, 0, 0, 0.4) 70%, transparent) !important;
             color: #fff !important;
-            opacity: 0 !important;
-            transform: translateY(20px) !important;
-            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+            opacity: 1 !important;
+            transform: translateY(0) !important;
+            transition: none !important;
             white-space: normal !important;
         }
 
@@ -262,7 +326,8 @@
         /* Ecosystem Design First custom sizes */
         .ecosystem-section {
             margin-top: 0 !important;
-            padding-top: 11rem !important;
+            padding-top: 6rem !important;
+            padding-bottom: 6rem !important;
         }
 
         @media (min-width: 1024px) {
@@ -341,9 +406,10 @@
     <nav class="navbar navbar-expand-lg fixed-top">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center" href="index.html">
-                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
-                    <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
-                    <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px; width: 40px;">
+                    <path d="M46 12 C25 20 15 42 15 65 C15 78 25 88 46 88 C38 78 36 62 36 50 C36 38 40 22 46 12 Z" fill="var(--primary-color)" />
+                    <path d="M54 12 C60 22 64 38 64 50 C64 62 62 78 54 88 C75 88 85 78 85 65 C85 42 75 20 54 12 Z" fill="var(--secondary-color)" />
+                    <path d="M58 80 C60 65 60 35 56 20 M59 65 C68 62 72 58 72 58 M59 50 C70 47 74 42 74 42 M58 35 C68 32 71 27 71 27" stroke="var(--bg-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
                 </svg>
                 <span class="ms-2">Aquaponics</span>
             </a>
@@ -459,27 +525,48 @@
         <div class="container">
             <div class="row align-items-center">
                 <div class="col-lg-6 mb-5 mb-lg-0 reveal reveal-fade-right">
-                    <img src="https://i.pinimg.com/736x/53/a5/a9/53a5a94c82e87688f0ff3fc2f98504b5.jpg"
-                        alt="Aquaponics Solutions" class="img-fluid rounded-4 shadow-lg ecosystem-img">
+                    <div class="image-overlay-wrapper">
+                        <img src="https://i.pinimg.com/736x/53/a5/a9/53a5a94c82e87688f0ff3fc2f98504b5.jpg"
+                            alt="Aquaponics Solutions" class="img-fluid ecosystem-img rounded-4 shadow-lg">
+                        <div class="glass-overlay-tag">
+                            <i class="bi bi-shield-check-fill text-success"></i> Ecosystem Design First
+                        </div>
+                    </div>
                 </div>
                 <div class="col-lg-6 reveal reveal-fade-left">
-                    <span class="text-secondary-brand fw-semibold text-uppercase">Ecosystem Design First</span>
+                    <span class="text-secondary-brand fw-semibold text-uppercase">Solutions</span>
                     <h2 class="fw-bold mt-2 mb-4">Complex Farm Operations</h2>
                     <p class="text-muted mb-4">Our solutions begin long before the fish arrive on site. We provide comprehensive engineered system plans, custom hardware fabrication, and biological load calculations.</p>
-                    <ul class="list-unstyled">
-                        <li class="mb-3 d-flex align-items-center gap-3">
-                            <i class="bi bi-droplet-half text-primary-brand fs-4"></i>
-                            <span class="fs-5 fw-medium">Water Chemistry Modeling</span>
-                        </li>
-                        <li class="mb-3 d-flex align-items-center gap-3">
-                            <i class="bi bi-diagram-3-fill text-primary-brand fs-4"></i>
-                            <span class="fs-5 fw-medium">Custom Biofilter Design</span>
-                        </li>
-                        <li class="mb-3 d-flex align-items-center gap-3">
-                            <i class="bi bi-thermometer-sun text-primary-brand fs-4"></i>
-                            <span class="fs-5 fw-medium">Climate & HVAC Integration</span>
-                        </li>
-                    </ul>
+                    
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <i class="bi bi-droplet-half fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Water Chemistry Modeling</h5>
+                            <p class="text-muted mb-0 small">Real-time simulation of pH, nitrates, and dissolved oxygen to maintain biological equilibrium.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <i class="bi bi-diagram-3-fill fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Custom Biofilter Design</h5>
+                            <p class="text-muted mb-0 small">Engineered sizing and surface-area calculations optimized for target biological loading.</p>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-card-icon">
+                            <i class="bi bi-thermometer-sun fs-4"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Climate & HVAC Integration</h5>
+                            <p class="text-muted mb-0 small">Environmental controls to manage water temperature, humidity, and greenhouse ventilation.</p>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -488,42 +575,39 @@
     <!-- 4. Aquaponic Cycling & SOPs -->
     <section class="section-padding">
         <div class="container">
-            <div class="row">
+            <div class="row align-items-center">
                 <div class="col-lg-5 mb-5 mb-lg-0 reveal reveal-fade-up">
                     <h2 class="fw-bold mb-4">Rigorous Biological SOPs</h2>
                     <p class="text-muted mb-4">Ecosystem stability requires strict biological protocols. Our systems are commissioned with detailed standard operating procedures to ensure bacterial colonies flourish and fish stress is eliminated.</p>
-                    <img src="https://i.pinimg.com/webp87/736x/75/88/8d/75888df89e2fcfb3959e9d9c02f47522.webp" alt="Water Chemist Monitoring"
-                        class="img-fluid rounded-4 shadow">
+                    <div class="image-overlay-wrapper mt-4">
+                        <img src="https://i.pinimg.com/webp87/736x/75/88/8d/75888df89e2fcfb3959e9d9c02f47522.webp" alt="Water Chemist Monitoring"
+                            class="img-fluid rounded-4 shadow w-100">
+                        <div class="glass-overlay-tag">
+                            <i class="bi bi-patch-check-fill text-success"></i> SOP Certified Standards
+                        </div>
+                    </div>
                 </div>
-                <div class="col-lg-6 offset-lg-1 reveal reveal-slide-up d-flex flex-column">
-                    <div class="timeline flex-grow-1">
-                        <div class="timeline-item">
-                            <h4 class="fw-bold">Pre-Seeding Cycle</h4>
-                            <p class="text-muted">Establishing robust biological colonies using pure ammonia before introducing any marine life to protect stock.</p>
+                <div class="col-lg-6 offset-lg-1 reveal reveal-fade-left">
+                    <div class="sop-container">
+                        <div class="sop-step-card">
+                            <span class="sop-badge">Step 01</span>
+                            <h4 class="fw-bold mb-2">Pre-Seeding Cycle</h4>
+                            <p class="text-muted mb-0">Establishing robust biological colonies using pure ammonia before introducing any marine life to protect stock.</p>
                         </div>
-                        <div class="timeline-item">
-                            <h4 class="fw-bold">Water Chemistry Monitoring</h4>
-                            <p class="text-muted">Daily assessment of pH levels, ammonium, nitrites, nitrates, and dissolved oxygen parameters.</p>
+                        <div class="sop-step-card">
+                            <span class="sop-badge">Step 02</span>
+                            <h4 class="fw-bold mb-2">Water Chemistry Monitoring</h4>
+                            <p class="text-muted mb-0">Daily assessment of pH levels, ammonium, nitrites, nitrates, and dissolved oxygen parameters.</p>
                         </div>
-                        <div class="timeline-item">
-                            <h4 class="fw-bold">Waste Mineralization</h4>
-                            <p class="text-muted">Converting solid waste into plant-available nutrients using specialized aeration digest tanks.</p>
+                        <div class="sop-step-card">
+                            <span class="sop-badge">Step 03</span>
+                            <h4 class="fw-bold mb-2">Waste Mineralization</h4>
+                            <p class="text-muted mb-0">Converting solid waste into plant-available nutrients using specialized aeration digest tanks.</p>
                         </div>
-                        <div class="timeline-item">
-                            <h4 class="fw-bold">Biosecurity Protocols</h4>
-                            <p class="text-muted">Strict organic farming standards, maintaining zero chemical pesticides and using natural pest management.</p>
-                        </div>
-                        <div class="timeline-item timeline-extra">
-                            <h4 class="fw-bold">Harvesting & Processing</h4>
-                            <p class="text-muted">Safe, sanitary harvesting protocols that minimize stress and maximize produce quality.</p>
-                        </div>
-                        <div class="timeline-item timeline-extra">
-                            <h4 class="fw-bold">System Maintenance</h4>
-                            <p class="text-muted">Routine cleaning of pumps, filters, and pipes to ensure continuous optimal flow and ecosystem health.</p>
-                        </div>
-                        <div class="timeline-item timeline-extra">
-                            <h4 class="fw-bold">Performance Monitoring</h4>
-                            <p class="text-muted">Regular assessment of water quality, nutrient levels, and system efficiency to maintain optimal fish health and plant growth.</p>
+                        <div class="sop-step-card">
+                            <span class="sop-badge">Step 04</span>
+                            <h4 class="fw-bold mb-2">Biosecurity Protocols</h4>
+                            <p class="text-muted mb-0">Strict organic farming standards, maintaining zero chemical pesticides and using natural pest management.</p>
                         </div>
                     </div>
                 </div>
@@ -583,9 +667,10 @@
             <div class="row g-4">
                 <div class="col-lg-4 pe-lg-5">
                     <a class="navbar-brand d-flex align-items-center mb-4 text-decoration-none" href="index.html">
-                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px;">
-                            <path d="M50 10 C30 10 15 30 15 50 C15 70 30 90 50 90 C70 90 85 70 85 50 C85 30 70 10 50 10 Z" fill="none" stroke="var(--primary-color)" stroke-width="8"/>
-                            <path d="M50 30 C40 30 35 40 35 50 C35 60 40 70 50 70 C60 70 65 60 65 50" fill="none" stroke="var(--secondary-color)" stroke-width="8"/>
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="height: 40px; width: 40px;">
+                            <path d="M46 12 C25 20 15 42 15 65 C15 78 25 88 46 88 C38 78 36 62 36 50 C36 38 40 22 46 12 Z" fill="var(--primary-color)" />
+                            <path d="M54 12 C60 22 64 38 64 50 C64 62 62 78 54 88 C75 88 85 78 85 65 C85 42 75 20 54 12 Z" fill="var(--secondary-color)" />
+                            <path d="M58 80 C60 65 60 35 56 20 M59 65 C68 62 72 58 72 58 M59 50 C70 47 74 42 74 42 M58 35 C68 32 71 27 71 27" stroke="var(--bg-color)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
                         </svg>
                         <span class="fs-4 fw-bold ms-2" style="color: var(--text-color);">Aquaponics</span>
                     </a>
